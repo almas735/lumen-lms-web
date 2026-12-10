@@ -83,7 +83,7 @@ export default function CourseDetailPage() {
         <img
           src={c.thumbnailUrl}
           alt={c.title}
-          className="w-full max-h-64 object-cover rounded-xl mb-6"
+          width={768} height={256} fetchPriority="high" className="w-full h-64 object-cover rounded-xl mb-6"
           onError={function (e) { (e.target as HTMLImageElement).style.display = "none"; }}
         />
       )}
