@@ -20,8 +20,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
 
   useEffect(() => {
-    apiFetch("/api/auth/me")
-      .then(function (res) { return res.ok ? res.json().then(function (d) { return d.user; }) : null; })
+    // Ask who is logged in. If the short-lived login has expired but a refresh is possible, refresh once and ask again.
+    async function loadSession(): Promise<User | null> {
+      let res = await apiFetch("/api/auth/session");
+      if (!res.ok) return null;
+      let data = await res.json();
+      if (!data.user && data.canRefresh) {
+        const refreshed = await apiFetch("/api/auth/refresh", { method: "POST" });
+        if (!refreshed.ok) return null;
+        res = await apiFetch("/api/auth/session");
+        if (!res.ok) return null;
+        data = await res.json();
+      }
+      return data.user;
+    }
+    loadSession()
       .then(function (u) { setUser(u); })
       .catch(function () { setUser(null); })
       .finally(function () { setLoading(false); });
