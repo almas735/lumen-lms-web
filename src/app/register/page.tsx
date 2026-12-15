@@ -81,7 +81,7 @@ export default function RegisterPage() {
             {submitting ? "Creating account..." : "Sign up"}
           </button>
         </form>
-        <p className="text-sm text-gray-500 mt-4 text-center">Already have an account? <a href="/login" className="text-blue-600 hover:underline">Log in</a></p>
+        <p className="text-sm text-gray-500 mt-4 text-center">Already have an account? <a href="/login" className="text-blue-600 underline">Log in</a></p>
       </div>
     </main>
   );
