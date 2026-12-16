@@ -24,3 +24,94 @@ jobs:
         run: pnpm exec tsc --noEmit
       - name: Build
         run: pnpm build
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: lumen_e2e
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/lumen_e2e
+      API_URL: http://localhost:4000
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: almas735/lumen-lms-api
+          path: api
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install the web app
+        run: pnpm install --frozen-lockfile
+      - name: Install the API
+        working-directory: api
+        run: pnpm install --frozen-lockfile
+      - name: Prepare the API database
+        working-directory: api
+        run: |
+          pnpm exec prisma generate
+          pnpm exec prisma migrate deploy
+          pnpm exec prisma db seed
+      - name: Start the API
+        working-directory: api
+        env:
+          PORT: 4000
+          JWT_SECRET: ci-only-secret
+          FRONTEND_URL: http://localhost:3000
+        run: |
+          pnpm build
+          nohup node dist/index.js > ../api.log 2>&1 &
+          ready=0
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:4000/api/health; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat ../api.log
+            exit 1
+          fi
+      - name: Build and start the web app
+        run: |
+          pnpm build
+          nohup pnpm start > web.log 2>&1 &
+          ready=0
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3000 > /dev/null; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat web.log
+            exit 1
+          fi
+      - name: Install the test browser
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run the end-to-end tests
+        run: pnpm exec playwright test
+      - name: Keep the report when something fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report

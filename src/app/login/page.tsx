@@ -118,7 +118,7 @@ function LoginForm() {
           No account?{" "}
           <a
             href="/register"
-            className="text-blue-600 hover:underline"
+            className="text-blue-600 underline"
           >
             Sign up
           </a>
