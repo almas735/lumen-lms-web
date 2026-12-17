@@ -115,3 +115,11 @@ jobs:
         with:
           name: playwright-report
           path: playwright-report
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the web image
+        run: docker build -t lumen-web .
