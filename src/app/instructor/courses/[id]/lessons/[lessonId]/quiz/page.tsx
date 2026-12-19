@@ -7,6 +7,8 @@ import { apiFetch } from "../../../../../../../lib/api";
 
 interface OptionForm { text: string; isCorrect: boolean; explanation: string; }
 interface QuestionForm { text: string; options: OptionForm[]; }
+interface ApiOption { text: string; isCorrect: boolean; explanation: string | null; }
+interface ApiQuestion { text: string; options: ApiOption[]; }
 
 function QuizBuilderContent() {
   const params = useParams<{ id: string; lessonId: string }>();
@@ -30,8 +32,8 @@ function QuizBuilderContent() {
         if (d && d.quiz) {
           setTitle(d.quiz.title);
           setPassingScorePercent(d.quiz.passingScorePercent);
-          setQuestions(d.quiz.questions.map(function (q: any) {
-            return { text: q.text, options: q.options.map(function (o: any) { return { text: o.text, isCorrect: o.isCorrect, explanation: o.explanation || "" }; }) };
+          setQuestions(d.quiz.questions.map(function (q: ApiQuestion) {
+            return { text: q.text, options: q.options.map(function (o: ApiOption) { return { text: o.text, isCorrect: o.isCorrect, explanation: o.explanation || "" }; }) };
           }));
         }
       })
@@ -59,13 +61,13 @@ function QuizBuilderContent() {
       return Object.assign({}, q, { options: q.options.filter(function (_, j) { return j !== oi; }) });
     }));
   }
-  function updateOption(qi: number, oi: number, field: string, value: any) {
+  function updateOption(qi: number, oi: number, field: keyof OptionForm, value: string | boolean) {
     setQuestions(questions.map(function (q, i) {
       if (i !== qi) return q;
       const newOptions = q.options.map(function (o, j) {
         if (j !== oi) return o;
         const copy = Object.assign({}, o);
-        (copy as any)[field] = value;
+        Object.assign(copy, { [field]: value });
         return copy;
       });
       return Object.assign({}, q, { options: newOptions });
