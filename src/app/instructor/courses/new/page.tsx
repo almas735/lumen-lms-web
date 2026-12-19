@@ -30,7 +30,7 @@ function NewCourseContent() {
     setFieldErrors({});
     setFormError("");
     setSubmitting(true);
-    const body: any = { title: title, summary: summary, description: description, level: level };
+    const body: Record<string, string> = { title: title, summary: summary, description: description, level: level };
     if (thumbnailUrl.trim()) { body.thumbnailUrl = thumbnailUrl.trim(); }
     const res = await apiFetch("/api/courses", { method: "POST", body: JSON.stringify(body) });
     const data = await res.json();

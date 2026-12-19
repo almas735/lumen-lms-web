@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import ProtectedRoute from "../../../components/ProtectedRoute";
 import { apiFetch } from "../../../lib/api";
 
@@ -10,15 +10,15 @@ function AdminUsersContent() {
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
 
-  function load() {
+  const load = useCallback(function () {
     const qs = search ? "?search=" + encodeURIComponent(search) : "";
     apiFetch("/api/admin/users" + qs).then(function (r) { return r.json(); }).then(function (d) { setUsers(d.data); });
-  }
+  }, [search]);
 
   useEffect(() => {
     const t = setTimeout(load, 300);
     return () => clearTimeout(t);
-  }, [search]);
+  }, [load]);
 
   async function changeRole(id: string, role: string) {
     await apiFetch("/api/admin/users/" + id + "/role", { method: "PATCH", body: JSON.stringify({ role: role }) });

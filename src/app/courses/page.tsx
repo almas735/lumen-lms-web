@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element -- thumbnails are arbitrary URLs entered by instructors, so next/image cannot be configured for them */
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";

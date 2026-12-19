@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element -- thumbnails are arbitrary URLs entered by instructors, so next/image cannot be configured for them */
 "use client";
 import { useEffect, useState } from "react";
 import { useParams, useRouter, notFound } from "next/navigation";
@@ -6,6 +7,7 @@ import { useAuth } from "../../../context/AuthContext";
 import MarkdownContent from "../../../components/MarkdownContent";
 import { apiFetch } from "../../../lib/api";
 
+interface OutlineModule { lessons: { id: string; progress: string }[]; }
 interface Course { id: string; title: string; description: string; level: string; thumbnailUrl: string | null; instructor: { id: string; fullName: string }; }
 
 export default function CourseDetailPage() {
@@ -35,7 +37,7 @@ export default function CourseDetailPage() {
       .then(function (d) {
         if (!d) return;
         const allLessons: { id: string; progress: string }[] = [];
-        d.modules.forEach(function (m: any) { m.lessons.forEach(function (l: any) { allLessons.push(l); }); });
+        d.modules.forEach(function (m: OutlineModule) { m.lessons.forEach(function (l) { allLessons.push(l); }); });
         const next = allLessons.find(function (l) { return l.progress !== "COMPLETED"; }) || allLessons[0];
         if (next) setContinueLessonId(next.id);
         setEnrollState("enrolled");
@@ -72,7 +74,7 @@ export default function CourseDetailPage() {
     if (outlineRes.ok) {
       const outlineData = await outlineRes.json();
       const allLessons: { id: string }[] = [];
-      outlineData.modules.forEach(function (m: any) { m.lessons.forEach(function (l: any) { allLessons.push(l); }); });
+      outlineData.modules.forEach(function (m: OutlineModule) { m.lessons.forEach(function (l) { allLessons.push(l); }); });
       if (allLessons[0]) setContinueLessonId(allLessons[0].id);
     }
   }

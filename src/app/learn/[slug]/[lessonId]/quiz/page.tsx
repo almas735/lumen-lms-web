@@ -8,6 +8,7 @@ import { apiFetch } from "../../../../../lib/api";
 interface Option { id: string; text: string; isCorrect?: boolean; explanation?: string; }
 interface Question { id: string; text: string; options: Option[]; selectedOptionId?: string | null; isCorrect?: boolean; }
 interface Quiz { id: string; title: string; passingScorePercent: number; questions: Question[]; }
+interface QuizResult { attempt: { id: string; scorePercent: number; passed: boolean; passingScorePercent: number }; questions: Question[]; courseCompleted: boolean; }
 
 function QuizTakeContent() {
   const params = useParams<{ slug: string; lessonId: string }>();
@@ -17,7 +18,7 @@ function QuizTakeContent() {
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [notFoundQuiz, setNotFoundQuiz] = useState(false);
   const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<QuizResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -81,11 +82,11 @@ function QuizTakeContent() {
         )}
 
         <div className="space-y-4 mb-6">
-          {result.questions.map(function (q: any) {
+          {result.questions.map(function (q) {
             return (
               <div key={q.id} className={"rounded-xl border p-4 " + (q.isCorrect ? "border-green-200" : "border-red-200")}>
                 <p className="font-medium text-gray-900 mb-2">{q.text}</p>
-                {q.options.map(function (o: any) {
+                {q.options.map(function (o) {
                   const wasSelected = o.id === q.selectedOptionId;
                   return (
                     <div key={o.id} className={"text-sm px-3 py-1.5 rounded-lg mb-1 " + (o.isCorrect ? "bg-green-50 text-green-800" : wasSelected ? "bg-red-50 text-red-800" : "text-gray-600")}>

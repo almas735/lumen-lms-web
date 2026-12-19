@@ -45,7 +45,7 @@ function EditCourseContent() {
     setFieldErrors({});
     setFormError("");
     setSaving(true);
-    const body: any = { title: title, summary: summary, description: description, level: level, thumbnailUrl: thumbnailUrl.trim() ? thumbnailUrl.trim() : null };
+    const body: Record<string, string | null> = { title: title, summary: summary, description: description, level: level, thumbnailUrl: thumbnailUrl.trim() ? thumbnailUrl.trim() : null };
     const res = await apiFetch("/api/courses/" + id, { method: "PATCH", body: JSON.stringify(body) });
     const data = await res.json();
     setSaving(false);

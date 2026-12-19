@@ -39,7 +39,7 @@ function LessonEditContent() {
   async function save() {
     setSaving(true);
     setError("");
-    const body: any = { title: title, contentMd: contentMd, durationMinutes: durationMinutes };
+    const body: Record<string, string | number | null> = { title: title, contentMd: contentMd, durationMinutes: durationMinutes };
     body.videoUrl = videoUrl.trim() ? videoUrl.trim() : null;
     const res = await apiFetch("/api/lessons/" + lessonId, { method: "PATCH", body: JSON.stringify(body) });
     setSaving(false);
@@ -56,12 +56,15 @@ function LessonEditContent() {
     dirtyRef.current = true;
   }
 
+  // The timer always calls the newest save(), so it sees the newest text without being recreated on every keystroke.
+  const saveRef = useRef(save);
+  saveRef.current = save;
   useEffect(() => {
     const interval = setInterval(function () {
-      if (dirtyRef.current) save();
+      if (dirtyRef.current) saveRef.current();
     }, 30000);
     return function () { clearInterval(interval); };
-  }, [title, contentMd, videoUrl, durationMinutes]);
+  }, []);
 
   async function handleManualSave(e: React.FormEvent) {
     e.preventDefault();

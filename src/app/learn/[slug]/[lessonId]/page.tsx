@@ -103,7 +103,7 @@ function LearnContent() {
       <div className="flex-1">
         {justCompletedCourse && (
           <div className="bg-green-50 border-2 border-green-200 rounded-xl p-5 mb-6">
-            <p className="font-bold text-green-800 text-lg mb-1">You've completed this course!</p>
+            <p className="font-bold text-green-800 text-lg mb-1">You&apos;ve completed this course!</p>
             <Link href="/my-learning" className="text-sm text-blue-600 hover:underline">Back to My Learning</Link>
           </div>
         )}
