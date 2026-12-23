@@ -4,7 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import ProtectedRoute from "../../../../components/ProtectedRoute";
 import MarkdownContent from "../../../../components/MarkdownContent";
-import { apiFetch } from "../../../../lib/api";
+import { apiFetch, CONNECTION_MESSAGE } from "../../../../lib/api";
 
 interface LessonOutline { id: string; title: string; position: number; progress: string; }
 interface ModuleOutline { id: string; title: string; position: number; lessons: LessonOutline[]; }
@@ -19,6 +19,7 @@ function LearnContent() {
   const [modules, setModules] = useState<ModuleOutline[]>([]);
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadProblem, setLoadProblem] = useState("");
   const [marking, setMarking] = useState(false);
   const [justCompletedCourse, setJustCompletedCourse] = useState(false);
 
@@ -34,14 +35,22 @@ function LearnContent() {
   function loadOutline() {
     apiFetch("/api/courses/" + slug + "/outline")
       .then(function (r) { return r.json(); })
-      .then(function (d) { setModules(d.modules); });
+      .then(function (d) { setModules(d.modules || []); });
   }
 
   function loadLesson() {
     setLoading(true);
+    setLoadProblem("");
     apiFetch("/api/lessons/" + lessonId)
-      .then(function (r) { return r.json(); })
-      .then(function (d) { setLesson(d.lesson); })
+      .then(function (r) {
+        if (r.ok) return r.json().then(function (d) { setLesson(d.lesson); });
+        // 400 = malformed id, 404 = no such lesson, 403 = not enrolled, 503 = the API cannot be reached
+        setLesson(null);
+        if (r.status === 503) setLoadProblem(CONNECTION_MESSAGE);
+        else if (r.status === 403) setLoadProblem("You need to be enrolled in this course to open its lessons.");
+        else setLoadProblem("This lesson could not be found.");
+      })
+      .catch(function () { setLoadProblem(CONNECTION_MESSAGE); })
       .finally(function () { setLoading(false); });
   }
 
@@ -69,7 +78,21 @@ function LearnContent() {
     }
   }
 
-  if (loading || !lesson) return <p className="max-w-5xl mx-auto px-4 py-10 text-gray-500">Loading...</p>;
+  if (loading) return <p className="max-w-5xl mx-auto px-4 py-10 text-gray-500">Loading...</p>;
+  if (loadProblem || !lesson) {
+    return (
+      <main className="max-w-md mx-auto px-4 py-16 text-center">
+        <h1 className="text-xl font-bold text-gray-900">We could not open this lesson</h1>
+        <p role="alert" className="mt-2 text-gray-600">{loadProblem || "This lesson could not be found."}</p>
+        <div className="mt-6 flex justify-center gap-3">
+          <Link href="/my-learning" className="rounded-lg bg-blue-600 px-5 py-2.5 font-medium text-white hover:bg-blue-700">Back to My Learning</Link>
+          {loadProblem === CONNECTION_MESSAGE && (
+            <button type="button" onClick={loadLesson} className="rounded-lg border border-gray-300 px-5 py-2.5 font-medium text-gray-700 hover:bg-gray-50">Try again</button>
+          )}
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="max-w-5xl mx-auto px-4 py-8 flex flex-col md:flex-row gap-6">
