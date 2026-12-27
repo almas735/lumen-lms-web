@@ -7,7 +7,7 @@ What is not perfect, stated plainly. Nothing here is hidden in the code, and eac
 - **The demo accounts share a known password** (`Password123`), including the admin, and they exist on the public
   demo. Anyone can log in and change demo data. Fix: seed with private passwords, or remove the demo accounts, before
   real use.
-- **Login rate limiting lives in memory.** It resets when the server restarts and would not work across several servers.
+- **Rate limiting lives in memory (login, sign-up and refresh).** It resets when the server restarts and would not work across several servers.
   Fix: keep the counters in Postgres or Redis.
 - **An admin can delete their own account.** Changing your own role is blocked, but deleting yourself is not. Fix: add
   the same guard.
@@ -46,3 +46,8 @@ What is not perfect, stated plainly. Nothing here is hidden in the code, and eac
 
 - **The original `lumen-lms` repository is kept as the Phase 1 record** and is not maintained. Work continues in the
   API and web repositories.
+
+## Demo data
+
+- **Some seeded demo courses have no lessons.** The seed gives real content (modules, lessons and a quiz) to three courses only. The other published seed courses show "0 of 0 lessons" in My Learning. For demos, use Introduction to Web Development, which has four lessons.
+- **A development database fills up with test courses.** The browser tests create courses named "E2E ..." through the API. They are harmless, but they show in the local catalog. Reset them with `docker compose down -v` or by reseeding.

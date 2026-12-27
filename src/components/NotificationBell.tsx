@@ -102,7 +102,7 @@ export default function NotificationBell() {
       </button>
 
       {open && (
-        <div id="notification-panel" className="absolute right-0 z-50 mt-2 w-80 max-w-[90vw] rounded-xl border border-gray-200 bg-white shadow-lg">
+        <div id="notification-panel" className="fixed inset-x-2 top-32 z-50 sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80 rounded-xl border border-gray-200 bg-white shadow-lg">
           <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
             <span className="text-sm font-semibold text-gray-900">Notifications</span>
             <button type="button" onClick={markAll} disabled={unread === 0} className="text-xs text-blue-600 hover:underline disabled:no-underline disabled:opacity-40">
