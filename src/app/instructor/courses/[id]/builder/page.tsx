@@ -131,9 +131,9 @@ function BuilderContent() {
                   onBlur={function (e) {
                     if (e.target.value.trim() && e.target.value !== mod.title) renameModule(mod.id, e.target.value.trim());
                   }}
-                  className="font-semibold text-gray-900 border-b border-transparent hover:border-gray-300 focus:border-blue-500 focus:outline-none flex-1 mr-2"
+                  className="min-w-0 font-semibold text-gray-900 border-b border-transparent hover:border-gray-300 focus:border-blue-500 focus:outline-none flex-1 mr-2"
                 />
-                <div className="flex gap-1">
+                <div className="flex shrink-0 gap-1">
                   <button onClick={function () { moveModule(mIndex, -1); }} disabled={mIndex === 0} title="Move up"
                     className="px-2 py-1 rounded border border-gray-300 text-gray-600 hover:bg-gray-50 disabled:opacity-30">Up</button>
                   <button onClick={function () { moveModule(mIndex, 1); }} disabled={mIndex === modules.length - 1} title="Move down"
@@ -176,9 +176,9 @@ function BuilderContent() {
                     });
                   }}
                   placeholder="New lesson title"
-                  className="flex-1 rounded-lg border border-gray-300 px-2 py-1 text-sm"
+                  className="min-w-0 flex-1 rounded-lg border border-gray-300 px-2 py-1 text-sm"
                 />
-                <button type="submit" className="rounded-lg bg-gray-800 text-white px-3 py-1 text-sm hover:bg-gray-900">Add lesson</button>
+                <button type="submit" className="shrink-0 rounded-lg bg-gray-800 text-white px-3 py-1 text-sm hover:bg-gray-900">Add lesson</button>
             </form>
           </div>
         );
@@ -190,9 +190,9 @@ function BuilderContent() {
         value={newModuleTitle}
         onChange={function (e) { setNewModuleTitle(e.target.value); }}
         placeholder="New module title"
-        className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm"
+        className="min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm"
       />
-      <button type="submit" className="rounded-lg bg-blue-600 text-white px-4 py-2 text-sm font-medium hover:bg-blue-700">Add module</button>
+      <button type="submit" className="shrink-0 rounded-lg bg-blue-600 text-white px-4 py-2 text-sm font-medium hover:bg-blue-700">Add module</button>
     </form>
   </main>
   );
