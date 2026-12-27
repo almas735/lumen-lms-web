@@ -64,7 +64,7 @@ function RosterContent() {
       {!loading && rows.length === 0 && <p className="text-gray-500">No students enrolled yet.</p>}
 
       {rows.length > 0 && (
-        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div className="bg-white rounded-xl border border-gray-200 overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-gray-50 text-gray-600">
               <tr>
