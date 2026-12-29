@@ -120,7 +120,8 @@ passing run on `main` triggers the Render deploy.
 ## More documentation
 
 - [Known issues](docs/known-issues.md) - what is not perfect, and why
-- [Demo script](docs/demo-script.md) - the 15-minute walkthrough
+- [Demo script](docs/demo-script.md) - the 10-minute presentation and the preparation checklist
+- [Questions and answers](docs/demo-questions.md) - the questions to expect, with honest answers
 - [Accessibility notes](docs/accessibility.md) - what was checked and fixed
 - [Performance notes](https://github.com/almas735/lumen-lms-api/blob/main/docs/performance.md) - three fixes with before and after numbers
 - [API reference](https://github.com/almas735/lumen-lms-api/blob/main/docs/api.md) and [architecture](https://github.com/almas735/lumen-lms-api/blob/main/docs/architecture.md)
