@@ -36,7 +36,7 @@ These accounts exist so the demo works. Read [docs/known-issues.md](docs/known-i
 
 ## Run everything with one command
 
-You only need Docker Desktop.
+You need Docker Desktop (open and running) and Git.
 
     git clone https://github.com/almas735/lumen-lms-web.git
     cd lumen-lms-web
