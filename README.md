@@ -25,9 +25,9 @@ These accounts exist so the demo works. Read [docs/known-issues.md](docs/known-i
 
 | | |
 |---|---|
-| ![Course catalog](docs/screenshots/01-catalog.png) | ![Course page](docs/screenshots/02-course.png) |
+|  ![Course page](docs/screenshots/02-course.png) |
 | Public course catalog | A course page with its Enroll button |
-| ![Student dashboard](docs/screenshots/03-student-dashboard.png) | ![Lesson viewer](docs/screenshots/04-lesson.png) |
+|  ![Lesson viewer](docs/screenshots/04-lesson.png) |
 | Student dashboard: stats, continue learning, weekly activity | Lesson viewer with the course outline |
 | ![Quiz result](docs/screenshots/05-quiz-result.png) | ![Instructor dashboard](docs/screenshots/06-instructor-dashboard.png) |
 | Quiz result with explanations, graded on the server | Instructor dashboard with the 30-day enrollment chart |
